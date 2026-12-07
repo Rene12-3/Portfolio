@@ -85,6 +85,25 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "mpesa-dashboard", title: "M-PESA revenue dashboard", category: "Analytics and research", tier: "featured",
+    status: "Dashboard on published figures, FY25 total matches Safaricom",
+    summary: "An interactive dashboard on where M-PESA’s revenue growth came from between FY22 and FY25, split across five categories, with insights that update as you filter. Built as the first episode of a brand-analysis series.",
+    tags: ["Python", "Streamlit", "Plotly", "pandas"], code: "https://github.com/Rene12-3/Mpesa-dashboard",
+    case: {
+      role: "Analysis, data preparation and dashboard design",
+      sections: [
+        { h: "The question", p: ["M-PESA’s published revenue rose from KSh 107.69 billion in FY22 to KSh 161.12 billion in FY25. Where did that growth come from? The dashboard breaks it down across five categories: Consumer Transfers, Withdrawals, Business Payments, Global Payments and Financial Services."] },
+        { h: "What it does", p: ["It is an interactive Streamlit dashboard with year and category filters, a one-to-four-year period selector, and headline figures, titles and insights that all update with the selection. Plotly charts show the category mix and each category’s contribution to the change.", "It was built as the first episode of a Monday brand-analysis series, so it also has a presentation mode that hides the sidebar for screen recording."] },
+        { h: "What it shows", p: ["Published revenue grew 49.6% over the period, about 14.4% a year. Growth accelerated to 19.4% in FY24 and was 15.2% in FY25.", "In FY25, Consumer Transfers and Business Payments contributed KSh 10.36 billion and KSh 10.44 billion of the KSh 21.18 billion increase in category sums, or 98.2% of it."] },
+        { h: "Handling the data carefully", p: ["Growth rates and contributions are calculated in code, and published totals are kept separate from the sums of the rounded categories, so the small gap between them is shown instead of hidden (FY25 sums to 161.10 against a published 161.12). The text beside each chart says what it shows and what it does not: it shows what changed, not why.", "The FY25 total matches Safaricom’s published figure of KSh 161.1 billion, up 15.2%. The category figures were supplied as data and still need checking against Safaricom’s results booklets."] },
+        { h: "Limits", p: ["It covers four years and one company’s Kenya M-PESA revenue. It describes what changed and does not explain causes or forecast. Contributions use rounded category values, and the concentration of growth in two categories is a finding that needs further investigation."] },
+      ],
+      shows: ["Where growth came from: two categories delivered almost all of the FY25 increase.", "A dashboard that states its data limits next to every result."],
+      cannot: ["Why customers used these services more. It shows what changed, not why.", "Anything beyond FY22 to FY25 or beyond Kenya M-PESA revenue."],
+      gallery: [],
+    },
+  },
+  {
     slug: "greenvast", title: "GreenVast", category: "Applied innovation", tier: "featured",
     status: "Team project, I built the planting-readiness model",
     summary: "A platform for smallholder farmers. As the data scientist, I prepared county-level weather data for Kenya’s 47 counties and built a Random Forest model that predicts planting readiness.",
@@ -168,6 +187,7 @@ export const skills = [
 // Steps drawn as simple flow covers for projects without screenshots (from each repo's documented flow)
 export const covers: Record<string, string[]> = {
   "kenya-food-prices": ["WFP CSV|18,837 rows", "Quality|checks", "PostgreSQL|raw to staging", "Star schema|dbt tests", "Airflow|schedule", "Grafana|dashboard"],
+  "mpesa-dashboard": ["Safaricom|published figures", "CSV|5 categories, 4 years", "Calculated in code|growth, contribution", "Streamlit + Plotly|dashboard"],
   "kenya-tanzania-wdi": ["World Bank|WDI indicators", "Clean and align|Kenya, Tanzania", "Trend per|country", "Charts, report|and slide deck"],
   greenvast: ["OpenWeather|47 counties", "Features|weather, soil pH", "Random Forest|planting readiness", "County|predictions"],
   "haraka-med": ["Symptoms|entered", "Decision|pathways", "Triage guidance|for health workers"],
